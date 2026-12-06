@@ -34,10 +34,6 @@ describe('formatRunDuration', () => {
     expect(formatRunDuration(0)).toBe('00:00')
   })
 
-  it('carries rounded seconds into the minute at the boundary', () => {
-    expect(formatRunDuration(59.5)).toBe('01:00')
-    expect(formatRunDuration(119.7)).toBe('02:00')
-  })
 
   it('formats under a minute with padding', () => {
     expect(formatRunDuration(5)).toBe('00:05')

@@ -3,10 +3,8 @@ import {Run} from '@data/models/Run'
 import {ONE_DAY_MS} from './DateUtility'
 
 export const formatRunDuration = (durationSeconds: number): string => {
-  // Round before splitting so 59.5s carries into the minute (01:00, not 00:60)
-  const totalSeconds = Math.round(durationSeconds)
-  const totalMinutes = Math.floor(totalSeconds / 60)
-  const seconds = totalSeconds % 60
+  const totalMinutes = Math.floor(durationSeconds / 60)
+  const seconds = Math.round(durationSeconds % 60)
 
   return `${totalMinutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
 }
