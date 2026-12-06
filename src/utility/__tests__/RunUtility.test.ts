@@ -54,6 +54,11 @@ describe('formatRunDuration', () => {
   it('rounds fractional seconds', () => {
     expect(formatRunDuration(65.4)).toBe('01:05')
   })
+
+  it('rolls over seconds rounding to 60', () => {
+    // 119.6 seconds => 1 minute 59.6s rounds to 60s => 2:00
+    expect(formatRunDuration(119.6)).toBe('02:00')
+  })
 })
 
 describe('getPaceSecondsPerMile', () => {
@@ -77,6 +82,12 @@ describe('formatPace', () => {
 
   it('formats a zero-distance run as 00:00', () => {
     expect(formatPace(makeRun({distanceMiles: 0, durationSeconds: 600}))).toBe('00:00')
+  })
+
+  it('correctly rounds up to next minute when seconds hit 60', () => {
+    // 3.1 miles in 24:47 (1487 seconds) => pace ~7:59.7 => should be 08:00
+    const run = makeRun({distanceMiles: 3.1, durationSeconds: 1487})
+    expect(formatPace(run)).toBe('08:00')
   })
 })
 
