@@ -3,10 +3,18 @@ import {Run} from '@data/models/Run'
 import {ONE_DAY_MS} from './DateUtility'
 
 export const formatRunDuration = (durationSeconds: number): string => {
-  const totalMinutes = Math.floor(durationSeconds / 60)
-  const seconds = Math.round(durationSeconds % 60)
+  // Compute minutes and seconds, rounding seconds. If rounding pushes seconds to 60,
+  // increment minutes and reset seconds to 0 to avoid "MM:60" output.
+  const rawMinutes = Math.floor(durationSeconds / 60)
+  let seconds = Math.round(durationSeconds % 60)
+  let minutes = rawMinutes
 
-  return `${totalMinutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
+  if (seconds === 60) {
+    minutes += 1
+    seconds = 0
+  }
+
+  return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
 }
 
 export const getPaceSecondsPerMile = (run: Run): number => {
