@@ -24,4 +24,10 @@ describe('formatSecondsAsDuration', () => {
   it('keeps counting minutes past an hour', () => {
     expect(formatSecondsAsDuration(3661)).toBe('61:01')
   })
+
+  it('rounds seconds that would otherwise produce 60 seconds to the next minute', () => {
+    // 7 minutes and 59.6 seconds should round to 8:00, not 7:60
+    const total = 7 * 60 + 59.6
+    expect(formatSecondsAsDuration(total)).toBe('8:00')
+  })
 })
